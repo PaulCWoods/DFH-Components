@@ -1,0 +1,274 @@
+/* mono: generated from tokens/themes/mono.json by npm run build:themes. Do not edit.
+   Link it after the library's CSS. It holds only what the theme changes.
+   Its fonts also need, in the page head:
+   <link rel="preconnect" href="https://fonts.googleapis.com" />
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@400;700&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Noto+Sans+Display:wght@100..900&family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@400;700&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Noto+Sans+Display:wght@100..900&family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap" /></noscript> */
+@layer tokens {
+  :root {
+    --color-amber-100: #ffeddb;
+    --color-amber-200: #fcdcbc;
+    --color-amber-300: #e9bf94;
+    --color-amber-400: #cf9b65;
+    --color-amber-500: #ad773a;
+    --color-amber-600: #87561a;
+    --color-amber-700: #643c04;
+    --color-amber-800: #472900;
+    --color-amber-900: #392000;
+    --color-green-100: #e6f6dc;
+    --color-green-200: #d7e9cb;
+    --color-green-300: #b9d1a9;
+    --color-green-400: #94b280;
+    --color-green-500: #708f5a;
+    --color-green-600: #516c3c;
+    --color-green-700: #374e26;
+    --color-green-800: #253716;
+    --color-green-900: #1c2c0e;
+    --color-red-100: #ffeaed;
+    --color-red-200: #ffd6dc;
+    --color-red-300: #ffadbc;
+    --color-red-400: #ff7092;
+    --color-red-500: #f00068;
+    --color-red-600: #b6004d;
+    --color-red-700: #840036;
+    --color-red-800: #5f0025;
+    --color-red-900: #4d001c;
+    --typography-font-family-display: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --typography-font-family-noto-sans-mono: "Noto Sans Mono", ui-monospace, Menlo, Monaco, Consolas, "Courier New", monospace;
+    --typography-font-family-noto-sans: "Noto Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --typography-font-family-noto-sans-display: "Noto Sans Display", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --typography-font-family-noto-serif: "Noto Serif", Georgia, Cambria, "Times New Roman", Times, serif;
+    --typography-font-size-max-large: 7.5rem;
+    --fluid-typography-font-size-7: clamp(3rem, 1.11rem + 7.55vi, 7.1526rem);
+    --fluid-typography-font-size-8: clamp(3rem, 0.95rem + 8.18vi, 7.5rem);
+    --typography-font-size-fluid-7: clamp(3rem, 1.11rem + 7.55vi, 7.1526rem);
+    --typography-font-size-fluid-8: clamp(3rem, 0.95rem + 8.18vi, 7.5rem);
+    --typography-font-size-cq-7: clamp(3rem, 1.11rem + 7.55cqi, 7.1526rem);
+    --typography-font-size-cq-8: clamp(3rem, 0.95rem + 8.18cqi, 7.5rem);
+    --surface: light-dark(var(--color-white), var(--color-black));
+    --surface-subtle: light-dark(var(--color-white), var(--color-black));
+    --surface-muted: light-dark(var(--color-neutral-000), var(--color-neutral-1000));
+    --surface-accent: light-dark(var(--color-neutral-200), var(--color-neutral-800));
+    --surface-accent-dark: var(--color-neutral-800);
+    --surface-accent-strong: light-dark(var(--color-neutral-700), var(--color-neutral-300));
+    --surface-complementary: light-dark(var(--color-neutral-100), var(--color-neutral-900));
+    --surface-complementary-dark: var(--color-neutral-800);
+    --surface-complementary-strong: light-dark(var(--color-neutral-700), var(--color-neutral-300));
+    --surface-info: light-dark(var(--color-neutral-100), var(--color-neutral-900));
+    --surface-info-strong: light-dark(var(--color-neutral-700), var(--color-neutral-300));
+    --foreground: light-dark(var(--color-neutral-1000), var(--color-neutral-000));
+    --foreground-on-dark: var(--color-neutral-000);
+    --foreground-accent: light-dark(var(--color-neutral-1000), var(--color-neutral-000));
+    --foreground-accent-hover: light-dark(var(--color-neutral-900), var(--color-neutral-100));
+    --foreground-accent-pressed: light-dark(var(--color-black), var(--color-white));
+    --foreground-complementary: light-dark(var(--color-neutral-700), var(--color-neutral-300));
+    --foreground-complementary-hover: light-dark(var(--color-neutral-600), var(--color-neutral-200));
+    --foreground-complementary-pressed: light-dark(var(--color-neutral-800), var(--color-neutral-100));
+    --foreground-info: light-dark(var(--color-neutral-600), var(--color-neutral-200));
+    --foreground-info-hover: light-dark(var(--color-neutral-700), var(--color-neutral-100));
+    --foreground-info-pressed: light-dark(var(--color-neutral-800), var(--color-neutral-000));
+    --border-color-accent: light-dark(var(--color-neutral-600), var(--color-neutral-500));
+    --border-color-complementary: var(--color-neutral-500);
+    --border-color-info: light-dark(var(--color-neutral-400), var(--color-neutral-600));
+    --border-width: var(--border-width-thin);
+    --title-font-weight: var(--font-weight-regular);
+    --display-title-font-weight: var(--font-weight-light);
+    --display-title-letter-spacing: var(--typography-spacing-normal);
+    --app-border-width: var(--border-width-thin);
+    --panel-radius: var(--radius-none);
+    --radius: var(--radius-none);
+  }
+  @media (prefers-contrast: more) {
+    :root {
+      --surface-muted: light-dark(var(--color-white), var(--color-black));
+      --surface-accent: light-dark(var(--color-neutral-100), var(--color-neutral-900));
+      --surface-accent-dark: var(--color-neutral-900);
+      --surface-accent-strong: light-dark(var(--color-neutral-800), var(--color-neutral-200));
+      --surface-complementary: light-dark(var(--color-neutral-000), var(--color-neutral-1000));
+      --surface-complementary-dark: var(--color-neutral-900);
+      --surface-complementary-strong: light-dark(var(--color-neutral-800), var(--color-neutral-200));
+      --surface-info: light-dark(var(--color-neutral-000), var(--color-neutral-1000));
+      --surface-info-strong: light-dark(var(--color-neutral-800), var(--color-neutral-200));
+      --foreground: light-dark(var(--color-black), var(--color-white));
+      --foreground-on-dark: light-dark(var(--color-neutral-100), var(--color-white));
+      --foreground-accent: light-dark(var(--color-black), var(--color-white));
+      --foreground-accent-hover: light-dark(var(--color-neutral-1000), var(--color-neutral-000));
+      --foreground-complementary: light-dark(var(--color-neutral-800), var(--color-neutral-200));
+      --foreground-complementary-hover: light-dark(var(--color-neutral-700), var(--color-neutral-100));
+      --foreground-complementary-pressed: light-dark(var(--color-neutral-900), var(--color-neutral-000));
+      --foreground-info: light-dark(var(--color-neutral-700), var(--color-neutral-100));
+      --foreground-info-hover: light-dark(var(--color-neutral-800), var(--color-neutral-000));
+      --foreground-info-pressed: light-dark(var(--color-neutral-900), var(--color-white));
+      --border-color-accent: light-dark(var(--color-neutral-700), var(--color-neutral-400));
+      --border-color-complementary: light-dark(var(--color-neutral-600), var(--color-neutral-400));
+      --border-color-info: var(--color-neutral-500);
+    }
+  }
+  @supports (opacity: progress(1px, 0px, 1px)) {
+    :root {
+      --typography-font-size-fluid-7: round(3rem + var(--_progress) * (7.1526rem - 3rem), var(--_interval));
+      --typography-font-size-fluid-8: round(3rem + var(--_progress) * (7.5rem - 3rem), var(--_interval));
+      --typography-font-size-cq-7: round(3rem + var(--_progress-cq) * (7.1526rem - 3rem), var(--_interval));
+      --typography-font-size-cq-8: round(3rem + var(--_progress-cq) * (7.5rem - 3rem), var(--_interval));
+    }
+  }
+  @supports at-rule(@function) and (opacity: progress(1px, 0px, 1px)) {
+    :root {
+      --typography-font-size-fluid-7: --type-size-fluid(7);
+      --typography-font-size-fluid-8: --type-size-fluid(8);
+      --typography-font-size-cq-7: --type-size-cq(7);
+      --typography-font-size-cq-8: --type-size-cq(8);
+    }
+  }
+  :where(.color-palette-inverted, .colors-inverted) {
+    --surface: light-dark(var(--color-black), var(--color-white));
+    --surface-subtle: light-dark(var(--color-black), var(--color-white));
+    --surface-muted: light-dark(var(--color-neutral-1000), var(--color-neutral-000));
+    --surface-accent: light-dark(var(--color-neutral-800), var(--color-neutral-200));
+    --surface-accent-strong: light-dark(var(--color-neutral-300), var(--color-neutral-700));
+    --surface-complementary: light-dark(var(--color-neutral-900), var(--color-neutral-100));
+    --surface-complementary-strong: light-dark(var(--color-neutral-300), var(--color-neutral-700));
+    --surface-info: light-dark(var(--color-neutral-900), var(--color-neutral-100));
+    --surface-info-strong: light-dark(var(--color-neutral-300), var(--color-neutral-700));
+    --foreground: light-dark(var(--color-neutral-000), var(--color-neutral-1000));
+    --foreground-accent: light-dark(var(--color-neutral-000), var(--color-neutral-1000));
+    --foreground-accent-hover: light-dark(var(--color-neutral-100), var(--color-neutral-900));
+    --foreground-accent-pressed: light-dark(var(--color-white), var(--color-black));
+    --foreground-complementary: light-dark(var(--color-neutral-300), var(--color-neutral-700));
+    --foreground-complementary-hover: light-dark(var(--color-neutral-200), var(--color-neutral-600));
+    --foreground-complementary-pressed: light-dark(var(--color-neutral-100), var(--color-neutral-800));
+    --foreground-info: light-dark(var(--color-neutral-200), var(--color-neutral-600));
+    --foreground-info-hover: light-dark(var(--color-neutral-100), var(--color-neutral-700));
+    --foreground-info-pressed: light-dark(var(--color-neutral-000), var(--color-neutral-800));
+    --border-color-accent: light-dark(var(--color-neutral-500), var(--color-neutral-600));
+    --border-color-info: light-dark(var(--color-neutral-600), var(--color-neutral-400));
+  }
+  * {
+    @container style(--color-palette: inverted) {
+      --surface: light-dark(var(--color-black), var(--color-white));
+      --surface-subtle: light-dark(var(--color-black), var(--color-white));
+      --surface-muted: light-dark(var(--color-neutral-1000), var(--color-neutral-000));
+      --surface-accent: light-dark(var(--color-neutral-800), var(--color-neutral-200));
+      --surface-accent-strong: light-dark(var(--color-neutral-300), var(--color-neutral-700));
+      --surface-complementary: light-dark(var(--color-neutral-900), var(--color-neutral-100));
+      --surface-complementary-strong: light-dark(var(--color-neutral-300), var(--color-neutral-700));
+      --surface-info: light-dark(var(--color-neutral-900), var(--color-neutral-100));
+      --surface-info-strong: light-dark(var(--color-neutral-300), var(--color-neutral-700));
+      --foreground: light-dark(var(--color-neutral-000), var(--color-neutral-1000));
+      --foreground-accent: light-dark(var(--color-neutral-000), var(--color-neutral-1000));
+      --foreground-accent-hover: light-dark(var(--color-neutral-100), var(--color-neutral-900));
+      --foreground-accent-pressed: light-dark(var(--color-white), var(--color-black));
+      --foreground-complementary: light-dark(var(--color-neutral-300), var(--color-neutral-700));
+      --foreground-complementary-hover: light-dark(var(--color-neutral-200), var(--color-neutral-600));
+      --foreground-complementary-pressed: light-dark(var(--color-neutral-100), var(--color-neutral-800));
+      --foreground-info: light-dark(var(--color-neutral-200), var(--color-neutral-600));
+      --foreground-info-hover: light-dark(var(--color-neutral-100), var(--color-neutral-700));
+      --foreground-info-pressed: light-dark(var(--color-neutral-000), var(--color-neutral-800));
+      --border-color-accent: light-dark(var(--color-neutral-500), var(--color-neutral-600));
+      --border-color-info: light-dark(var(--color-neutral-600), var(--color-neutral-400));
+    }
+  }
+  @media (prefers-contrast: more) {
+    :where(.color-palette-inverted, .colors-inverted) {
+      --surface-muted: light-dark(var(--color-black), var(--color-white));
+      --surface-accent: light-dark(var(--color-neutral-900), var(--color-neutral-100));
+      --surface-accent-strong: light-dark(var(--color-neutral-200), var(--color-neutral-800));
+      --surface-complementary: light-dark(var(--color-neutral-1000), var(--color-neutral-000));
+      --surface-complementary-strong: light-dark(var(--color-neutral-200), var(--color-neutral-800));
+      --surface-info: light-dark(var(--color-neutral-1000), var(--color-neutral-000));
+      --surface-info-strong: light-dark(var(--color-neutral-200), var(--color-neutral-800));
+      --foreground: light-dark(var(--color-white), var(--color-black));
+      --foreground-on-dark: light-dark(var(--color-white), var(--color-neutral-100));
+      --foreground-accent: light-dark(var(--color-white), var(--color-black));
+      --foreground-accent-hover: light-dark(var(--color-neutral-000), var(--color-neutral-1000));
+      --foreground-complementary: light-dark(var(--color-neutral-200), var(--color-neutral-800));
+      --foreground-complementary-hover: light-dark(var(--color-neutral-100), var(--color-neutral-700));
+      --foreground-complementary-pressed: light-dark(var(--color-neutral-000), var(--color-neutral-900));
+      --foreground-info: light-dark(var(--color-neutral-100), var(--color-neutral-700));
+      --foreground-info-hover: light-dark(var(--color-neutral-000), var(--color-neutral-800));
+      --foreground-info-pressed: light-dark(var(--color-white), var(--color-neutral-900));
+      --border-color-accent: light-dark(var(--color-neutral-400), var(--color-neutral-700));
+      --border-color-complementary: light-dark(var(--color-neutral-400), var(--color-neutral-600));
+    }
+    * {
+      @container style(--color-palette: inverted) {
+        --surface-muted: light-dark(var(--color-black), var(--color-white));
+        --surface-accent: light-dark(var(--color-neutral-900), var(--color-neutral-100));
+        --surface-accent-strong: light-dark(var(--color-neutral-200), var(--color-neutral-800));
+        --surface-complementary: light-dark(var(--color-neutral-1000), var(--color-neutral-000));
+        --surface-complementary-strong: light-dark(var(--color-neutral-200), var(--color-neutral-800));
+        --surface-info: light-dark(var(--color-neutral-1000), var(--color-neutral-000));
+        --surface-info-strong: light-dark(var(--color-neutral-200), var(--color-neutral-800));
+        --foreground: light-dark(var(--color-white), var(--color-black));
+        --foreground-on-dark: light-dark(var(--color-white), var(--color-neutral-100));
+        --foreground-accent: light-dark(var(--color-white), var(--color-black));
+        --foreground-accent-hover: light-dark(var(--color-neutral-000), var(--color-neutral-1000));
+        --foreground-complementary: light-dark(var(--color-neutral-200), var(--color-neutral-800));
+        --foreground-complementary-hover: light-dark(var(--color-neutral-100), var(--color-neutral-700));
+        --foreground-complementary-pressed: light-dark(var(--color-neutral-000), var(--color-neutral-900));
+        --foreground-info: light-dark(var(--color-neutral-100), var(--color-neutral-700));
+        --foreground-info-hover: light-dark(var(--color-neutral-000), var(--color-neutral-800));
+        --foreground-info-pressed: light-dark(var(--color-white), var(--color-neutral-900));
+        --border-color-accent: light-dark(var(--color-neutral-400), var(--color-neutral-700));
+        --border-color-complementary: light-dark(var(--color-neutral-400), var(--color-neutral-600));
+      }
+    }
+  }
+
+  :root {
+    --typography-font-family-sans: "Noto Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --typography-font-family-serif: "Noto Serif", Georgia, Cambria, "Times New Roman", Times, serif;
+    --typography-font-family-mono: "Noto Sans Mono", ui-monospace, Menlo, Monaco, Consolas, "Courier New", monospace;
+    --typography-font-family-display: "Noto Sans Display", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+
+  :root {
+    --banner-border-color: var(--border-color-quiet);
+    --brand-font-family: var(--typography-font-family-sans);
+    --brand-font-size: var(--typography-font-size-1);
+    --brand-font-weight: var(--font-weight-bold);
+    --brand-mark-size: var(--spacing-32);
+    --button-font-family: var(--typography-font-family-mono);
+    --button-text-transform: uppercase;
+    --footer-bg: var(--surface-subtle);
+    --header-bg: var(--surface-subtle);
+    --input-background-color: var(--surface);
+    --input-border-color: var(--border-color-quiet);
+    --sidebar-bg: var(--surface-subtle);
+    --table-head-border-width: var(--border-width-thin);
+    --telemetry-radius: var(--radius);
+  }
+
+  :where(.color-palette-inverted, .colors-inverted) {
+    --banner-border-color: var(--border-color-quiet);
+    --footer-bg: var(--surface-subtle);
+    --header-bg: var(--surface-subtle);
+    --input-background-color: var(--surface);
+    --input-border-color: var(--border-color-quiet);
+    --sidebar-bg: var(--surface-subtle);
+  }
+
+  * {
+    @container style(--color-palette: inverted) {
+      --banner-border-color: var(--border-color-quiet);
+      --footer-bg: var(--surface-subtle);
+      --header-bg: var(--surface-subtle);
+      --input-background-color: var(--surface);
+      --input-border-color: var(--border-color-quiet);
+      --sidebar-bg: var(--surface-subtle);
+    }
+  }
+
+  :where(.ui-compact, .fine\:ui-compact) {
+    --brand-mark-size: var(--spacing-32);
+  }
+
+  * {
+    @container style(--ui-sizing: compact) {
+      --brand-mark-size: var(--spacing-32);
+    }
+  }
+
+}
