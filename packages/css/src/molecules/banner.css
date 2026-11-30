@@ -34,6 +34,7 @@
      type (a prose inside takes the fixed rhythm) */
   --button-size: sm;
   --button-prominence: subtle;
+  --button-color-border: var(--_banner-tone-border);
   --icon-box-size: sm;
   --icon-box-sm-min-size: var(--button-sm-min-size, var(--spacing-target-sm, 2rem));
   --font-sizing: fixed;
