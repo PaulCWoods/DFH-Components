@@ -387,6 +387,9 @@
   --spacing-cq-breathe-sm: var(--fluid-spacing-cq-breathe-sm);
   --spacing-cushion-lg: var(--fluid-spacing-cushion-lg);
   --spacing-cq-cushion-lg: var(--fluid-spacing-cq-cushion-lg);
+  --font-weight-thin: var(--typography-font-weight-100);
+  --font-weight-extralight: var(--typography-font-weight-200);
+  --font-weight-light: var(--typography-font-weight-300);
   --font-weight-regular: var(--typography-font-weight-400);
   --font-weight-medium: var(--typography-font-weight-500);
   --font-weight-semibold: var(--typography-font-weight-600);

@@ -24,6 +24,9 @@ function resolveReferences(val) {
 }
 
 const FONT_WEIGHT_CSS_MAP = {
+  thin: '100',
+  extralight: '200',
+  light: '300',
   regular: '400',
   medium: '500',
   semibold: '600',

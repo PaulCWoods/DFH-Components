@@ -523,6 +523,18 @@
   },
   "font-weight": {
     "$type": "fontWeight",
+    "thin": {
+      "$value": "{typography.font-weight.100}",
+      "$description": "The lightest weight: display text at large sizes, in fonts that have it"
+    },
+    "extralight": {
+      "$value": "{typography.font-weight.200}",
+      "$description": "Lighter than light: display text at large sizes"
+    },
+    "light": {
+      "$value": "{typography.font-weight.300}",
+      "$description": "Lighter than regular: large text, never small text"
+    },
     "regular": {
       "$value": "{typography.font-weight.400}",
       "$description": "Standard regular body copy weight"

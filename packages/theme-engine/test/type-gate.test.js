@@ -166,6 +166,13 @@ test('a style at the floor in a regular or lighter weight is reported, a heavier
   assert.ok(!bold.includes('body-xs'));
 });
 
+test('a light weight below 24px is reported, on large text it isn\'t', () => {
+  const light = (fn) => edit(fn).reports.filter((r) => r.rule === 'light-weight').map((r) => r.style);
+  assert.ok(light((t) => (t.styles.body.weight = 'light')).includes('body'));
+  assert.ok(!light((t) => (t.styles.body.weight = 'regular')).includes('body'));
+  assert.ok(!light((t) => (t.styles['display-title'].weight = 'thin')).includes('display-title'));
+});
+
 test('italic axes need a variable font and tags with numbers; a different value is reported', () => {
   const font = (extra) => ({ source: 'adobe', family: 'pe', kit: 'abc', fallback: 'sans-serif', ...extra });
   let { failures } = edit((t) => (t.fonts.x = font({ weights: [400], italicAxes: { slnt: -10 } })));

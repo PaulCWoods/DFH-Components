@@ -18,7 +18,9 @@
    Report: a size below 12px (scale.min stops that); more than one step at
            the minimum size; a style at the smallest size (the minimum, or
            12px without one) set at 400 or lighter, where a thin font can
-           need a larger floor; a body or body-lg line height below 1.5
+           need a larger floor; a style lighter than 400 at any size
+           below 24px (WCAG's large text: light strokes thin out small
+           text); a body or body-lg line height below 1.5
            (WCAG 1.4.8; small text is captions and labels, not paragraphs); a heading line height above body's; a style a
            ceiling holds down, with its size without the ceiling; two styles of the same kind that
            differ only in weight or case at the same size; a style whose
@@ -39,6 +41,8 @@ export const FLUID_LIMIT = 2.5;
 export const FLOOR_PX = 12;
 /* At or below this weight, text at the floor is worth a second look */
 export const WEIGHT_FLOOR = 400;
+/* Below this size, a weight lighter than regular is reported */
+export const LIGHT_LIMIT_PX = 24;
 
 const names = (group) => Object.keys(group ?? {}).filter((k) => !k.startsWith('$'));
 const px = (r) => +(r * 16).toFixed(1);
@@ -171,7 +175,8 @@ export const typeGate = (type, { semantic = {}, global = {} } = {}) => {
   }
 
   /* The floor and weight: 12px suits most fonts at a regular weight, but a
-     font that's thin at 400 may need more. A report, so the designer looks */
+     font that's thin at 400 may need more. Lighter than regular, the strokes
+     thin out below large text. Reports, so the designer looks */
   const floorPx = min > 0 ? px(min) : FLOOR_PX;
   for (const [name, sz] of Object.entries(sizes)) {
     const smallest = px(Math.min(sz.fixed, sz.compact, ...(sz.fluid ?? [])));
@@ -179,6 +184,9 @@ export const typeGate = (type, { semantic = {}, global = {} } = {}) => {
     const value = weight && weights.includes(weight) ? Number(resolveToken(`font-weight.${weight}`, [semantic, global])) : NaN;
     if (smallest <= floorPx && value <= WEIGHT_FLOOR) {
       report('floor-weight', name, `${smallest}px at weight ${value}: if the font is thin at this weight, raise the minimum size or use a heavier weight`);
+    }
+    if (value < WEIGHT_FLOOR && smallest < LIGHT_LIMIT_PX) {
+      report('light-weight', name, `weight ${value} at ${smallest}px: light weights suit large text, ${LIGHT_LIMIT_PX}px and up; use regular or heavier here`);
     }
   }
 
