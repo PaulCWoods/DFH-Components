@@ -15,6 +15,8 @@ Planned work is in the [roadmap](https://github.com/PaulCWoods/DFH-Components/bl
 ## Unreleased
 
 ### Fixed
+- **Cards keep an edge in forced colours:** in a theme whose Cards have no border (DFH, twenty-six), a default Card lost its edge in forced colours, where its fill becomes the page's, so nothing showed where it ended. Every Card but a plain one now keeps at least a 1px edge there. No markup changes.
+- **The Batch Actions dismiss button keeps its hit area:** in a compact bar, the 32px dismiss button's hit area stopped halfway across the gap before it, so when the row wrapped on a phone it fell short of 48px. A Divider is no target, so after one the button now reaches the whole gap, up to the rule. No markup changes.
 - **Buttons in a Banner take its border colour:** a Banner's Buttons kept the neutral border, so on an accent, info, success, warning or danger Banner their edge didn't match the Banner's. They now take the Banner's own border colour. No markup changes.
 - **Menu items fit the Menu's corners:** items kept the Button's radius on every corner, so a tinted or current item showed rounded corners where it met the next item, and its outer corners didn't follow the Menu's. Now items are square where they meet, and the first and last take the Menu's radius less its padding and border, so they sit concentric inside it. A plain Menu has no edge to follow, so its outer corners keep the Button's radius. The current item's rail follows the curve too. No markup changes.
 - **A toggle with a disabled input looks disabled:** a `label.button` whose checkbox or radio is `disabled` now fades and stops responding to the pointer like a disabled Button, and shows GrayText in forced colours. It used to look as available as the rest. No markup changes.

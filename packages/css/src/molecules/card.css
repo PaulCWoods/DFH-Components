@@ -373,10 +373,12 @@
   }
 }
 
-/* Forced colours flatten fills and drop shadows, so a subtle or flat card
-   keeps a 1px edge (the browser colours it); a plain card stays bare */
+/* Forced colours flatten fills and drop shadows, so every card but a plain
+   one keeps at least a 1px edge (the browser colours it): a subtle or flat
+   card, and a default one in a theme whose cards have no border */
 @media (forced-colors: active) {
   :where(.card) {
+    --_card-edge: max(var(--card-border-width, var(--panel-border-width, 1px)), var(--border-width-thin, 1px));
     --_card-no-edge: var(--border-width-thin, 1px);
   }
 }

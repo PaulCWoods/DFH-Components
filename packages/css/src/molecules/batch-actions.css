@@ -288,4 +288,10 @@
     --target-gap-inline-end: 100vmax;
     --target-gap-block-end: 100vmax;
   }
+
+  /* A Divider is no target, so the dismiss button after one reaches the
+     whole gap on that side, up to the rule */
+  > :where(.divider + .batch-actions__dismiss) {
+    --target-gap-inline-start: calc(var(--_batch-actions-gap) * 2);
+  }
 }
