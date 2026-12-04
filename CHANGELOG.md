@@ -12,7 +12,7 @@ The version number says how much checking an upgrade needs. What it covers is ev
 
 Planned work is in the [roadmap](https://github.com/PaulCWoods/DFH-Components/blob/main/docs/ROADMAP.md).
 
-## Unreleased
+## 1.4.0 (4 December 2026)
 
 ### Added
 - **A theme can set the fixed spacing steps:** the `space` section takes an optional `steps` group, with each step from `2xs` to `3xl` in pixels (a step on the spacing scale) and the step `--spacing` and `--spacing-compact` take (`"default": "md"`, `"compact": "sm"`). The space gate fails steps out of order, off the scale, or a compact step larger than the default. The Token Designer edits them in Spacing. A theme without `steps` keeps today's values. The theme format stays at version 1.
