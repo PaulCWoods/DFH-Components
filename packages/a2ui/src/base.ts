@@ -18,7 +18,7 @@ export type Props = Record<string, any>;
 
 /* Set on <a2ui-surface> when someone tries an action its checks block, so
    every field on the surface shows what still needs doing */
-export const ATTEMPTED = 'data-dfh-a2ui-attempted';
+export const ATTEMPTED = 'data-cmp-a2ui-attempted';
 
 export abstract class DfhElement extends A2uiLitElement<any> {
   /* Whether the user has left or changed this control. Like :user-invalid,
@@ -32,7 +32,7 @@ export abstract class DfhElement extends A2uiLitElement<any> {
 
   connectedCallback(): void {
     super.connectedCallback();
-    this.setAttribute('data-dfh-a2ui', '');
+    this.setAttribute('data-cmp-a2ui', '');
     this.addEventListener('focusout', this.touch);
     this.addEventListener('change', this.touch);
   }
@@ -71,7 +71,7 @@ export abstract class DfhElement extends A2uiLitElement<any> {
     const surface = this.closest('a2ui-surface');
     if (!surface) return;
     surface.setAttribute(ATTEMPTED, '');
-    surface.querySelectorAll<DfhElement>('[data-dfh-a2ui]').forEach((el) => el.requestUpdate());
+    surface.querySelectorAll<DfhElement>('[data-cmp-a2ui]').forEach((el) => el.requestUpdate());
   }
 
   /* A Row or Column child's weight, as flex-grow on the element drawn */

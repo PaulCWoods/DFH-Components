@@ -45,7 +45,7 @@ Link the library's CSS and the sprite (`icons.svg`) in the page as usual. `examp
 - **Errors wait.** Like `:user-invalid`, a field shows a failed check only once it has been left or changed, or once someone presses an action its checks block.
 - **A blocked Button stays focusable** (`aria-disabled`), and pressing it shows every error on the surface.
 - **Accessibility from the agent** (`@accessibility`) goes on the real control: Google's base class applies it to each element's `accessibilityTarget()`.
-- **Wrappers draw no box.** Every component is a custom element in the light DOM with `display: contents` (`a2ui.css`), so a Stack's gap reaches the markup inside.
+- **Wrappers draw no box.** Every component is a custom element (`<cmp-a2ui-button>` and so on, the library's `cmp-` prefix) in the light DOM with `display: contents` (`a2ui.css`), so a Stack's gap reaches the markup inside.
 
 ## Open questions
 

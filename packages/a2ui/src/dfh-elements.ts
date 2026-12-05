@@ -83,7 +83,7 @@ const HEADING_LOOKS: Record<string, string> = {
 const LOOK_BY_LEVEL = ['title', 'heading', 'subheading', 'small-heading', 'micro-heading', 'micro-heading'];
 
 export class DfhHeading extends DfhElement {
-  static tagName = 'dfh-a2ui-heading';
+  static tagName = 'cmp-a2ui-heading';
 
   render() {
     const props = this.props;
@@ -124,7 +124,7 @@ export const BannerApi = {
 };
 
 export class DfhBanner extends DfhElement {
-  static tagName = 'dfh-a2ui-banner';
+  static tagName = 'cmp-a2ui-banner';
 
   render() {
     const props = this.props;
@@ -159,7 +159,7 @@ export const StatusApi = {
 };
 
 export class DfhStatus extends DfhElement {
-  static tagName = 'dfh-a2ui-status';
+  static tagName = 'cmp-a2ui-status';
 
   render() {
     const props = this.props;

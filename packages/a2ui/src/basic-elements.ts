@@ -105,7 +105,7 @@ const childKey = (child: unknown): string =>
    -------------------------------------------------------------------------- */
 
 export class DfhText extends DfhElement {
-  static tagName = 'dfh-a2ui-text';
+  static tagName = 'cmp-a2ui-text';
 
   render() {
     const props = this.props;
@@ -153,14 +153,14 @@ abstract class DfhFlow extends DfhElement {
 }
 
 export class DfhColumn extends DfhFlow {
-  static tagName = 'dfh-a2ui-column';
+  static tagName = 'cmp-a2ui-column';
   protected layoutClass() {
     return 'stack';
   }
 }
 
 export class DfhRow extends DfhFlow {
-  static tagName = 'dfh-a2ui-row';
+  static tagName = 'cmp-a2ui-row';
   protected layoutClass() {
     return 'cluster';
   }
@@ -171,7 +171,7 @@ export class DfhRow extends DfhFlow {
    -------------------------------------------------------------------------- */
 
 export class DfhList extends DfhElement {
-  static tagName = 'dfh-a2ui-list';
+  static tagName = 'cmp-a2ui-list';
 
   accessibilityTarget() {
     return this.querySelector(':scope > ul');
@@ -197,7 +197,7 @@ export class DfhList extends DfhElement {
    -------------------------------------------------------------------------- */
 
 export class DfhCard extends DfhElement {
-  static tagName = 'dfh-a2ui-card';
+  static tagName = 'cmp-a2ui-card';
 
   accessibilityTarget() {
     return this.querySelector(':scope > .card');
@@ -218,7 +218,7 @@ export class DfhCard extends DfhElement {
    -------------------------------------------------------------------------- */
 
 export class DfhDivider extends DfhElement {
-  static tagName = 'dfh-a2ui-divider';
+  static tagName = 'cmp-a2ui-divider';
 
   render() {
     const props = this.props;
@@ -233,7 +233,7 @@ export class DfhDivider extends DfhElement {
    -------------------------------------------------------------------------- */
 
 export class DfhIcon extends DfhElement {
-  static tagName = 'dfh-a2ui-icon';
+  static tagName = 'cmp-a2ui-icon';
 
   accessibilityTarget() {
     return this.querySelector(':scope > svg');
@@ -259,7 +259,7 @@ export class DfhIcon extends DfhElement {
    -------------------------------------------------------------------------- */
 
 export class DfhImage extends DfhElement {
-  static tagName = 'dfh-a2ui-image';
+  static tagName = 'cmp-a2ui-image';
 
   render() {
     const props = this.props;
@@ -287,7 +287,7 @@ const BUTTON_CLASSES: Record<string, string> = {
 };
 
 export class DfhButton extends DfhElement {
-  static tagName = 'dfh-a2ui-button';
+  static tagName = 'cmp-a2ui-button';
   protected showsChecks = false;
 
   accessibilityTarget() {
@@ -320,7 +320,7 @@ export class DfhButton extends DfhElement {
 const INPUT_TYPES: Record<string, string> = { shortText: 'text', number: 'text', obscured: 'password' };
 
 export class DfhTextField extends DfhElement {
-  static tagName = 'dfh-a2ui-textfield';
+  static tagName = 'cmp-a2ui-textfield';
 
   accessibilityTarget() {
     return this.querySelector(':scope input, :scope textarea');
@@ -356,7 +356,7 @@ export class DfhTextField extends DfhElement {
    -------------------------------------------------------------------------- */
 
 export class DfhCheckBox extends DfhElement {
-  static tagName = 'dfh-a2ui-checkbox';
+  static tagName = 'cmp-a2ui-checkbox';
 
   accessibilityTarget() {
     return this.querySelector(':scope input');
@@ -387,7 +387,7 @@ export class DfhCheckBox extends DfhElement {
    -------------------------------------------------------------------------- */
 
 export class DfhChoicePicker extends DfhElement {
-  static tagName = 'dfh-a2ui-choicepicker';
+  static tagName = 'cmp-a2ui-choicepicker';
 
   accessibilityTarget() {
     return this.querySelector(':scope > fieldset');
@@ -431,7 +431,7 @@ export class DfhChoicePicker extends DfhElement {
    -------------------------------------------------------------------------- */
 
 export class DfhDateTimeInput extends DfhElement {
-  static tagName = 'dfh-a2ui-datetimeinput';
+  static tagName = 'cmp-a2ui-datetimeinput';
 
   accessibilityTarget() {
     return this.querySelector(':scope input');

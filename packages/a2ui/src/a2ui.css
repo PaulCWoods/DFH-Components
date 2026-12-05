@@ -8,7 +8,7 @@
    ========================================================================== */
 
 @layer layout {
-  :where([data-dfh-a2ui], a2ui-surface) {
+  :where([data-cmp-a2ui], a2ui-surface) {
     display: contents;
   }
 }
