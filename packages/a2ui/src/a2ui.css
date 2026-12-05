@@ -1,0 +1,14 @@
+/* ==========================================================================
+   DFH A2UI: element hosts
+
+   Each A2UI component is a custom element wrapped around the library's
+   markup. The wrapper draws no box of its own, so a Stack's gap or a
+   Cluster's wrapping applies to the markup inside, as if the wrapper
+   weren't there. Link this after the library, in its layout layer.
+   ========================================================================== */
+
+@layer layout {
+  :where([data-dfh-a2ui], a2ui-surface) {
+    display: contents;
+  }
+}

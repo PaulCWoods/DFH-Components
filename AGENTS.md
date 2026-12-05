@@ -123,6 +123,7 @@ DFH-Components/
 │   │   │   └── pages/         # Routes: the home page and /docs/[...slug]
 │   │   └── public/            # Public assets (icons.svg)
 │   ├── theme-engine/          # @design-for-humans/theme-engine (MIT): builds the tokens from the theme files, runs the gates, compiles variables.css (`src/compile.js`, run by `bin/build-tokens.js`) and each theme's stylesheet (`src/theme-css.js`, run by `bin/build-themes.js` and the Token Designer), the theme format and sub-brands. The `src` modules read and write no files, so they run in the browser too
+│   ├── a2ui/                  # @design-for-humans/a2ui (v2 proof of concept, unpublished): an A2UI 1.0 renderer drawing agent-generated interfaces with library markup; the basic catalog under its own ID and a DFH catalog (Heading, Banner, Status). Built on Google's @a2ui/web_core and @a2ui/lit
 │   └── storybook/             # @design-for-humans/storybook
 │       ├── .storybook/        # Storybook configuration with @storybook/addon-a11y
 │       └── stories/           # Component stories with automated axe WCAG checks
@@ -132,6 +133,7 @@ DFH-Components/
 │           ├── layout/        # Stories for 1D/2D layout primitives (grid, stack, cluster, inline, split, etc.)
 │           ├── utilities/     # Stories for utility classes (spacing, border, typography, flex, etc.)
 │           ├── recipes/       # Stories for composite workflows and domain showcases (app header, command palette, filter sidebar, tally-sprout, cadence-dashboard)
+│           ├── integrations/  # Stories for the library inside other systems (A2UI surfaces from packages/a2ui)
 │           └── tokens/        # Stories for tokens (shadows, elevation, etc.)
 ├── docs/                      # Architecture, principles, and handover documentation
 │   ├── PRINCIPLES.md          # Core design and engineering principles (outranks AGENTS.md)

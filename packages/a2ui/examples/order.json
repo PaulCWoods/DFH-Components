@@ -1,0 +1,33 @@
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "order",
+      "catalogId": "https://components.designforhumans.blog/a2ui/v1/catalog.json",
+      "components": [
+        { "id": "root", "component": "Column", "children": ["title", "paid", "summary", "actions"] },
+        { "id": "title", "component": "Heading", "text": "Order 4417", "level": 2 },
+        { "id": "paid", "component": "Banner", "intent": "success", "text": "Payment received. We've emailed your receipt." },
+        { "id": "summary", "component": "Card", "child": "lines", "@accessibility": { "label": "Order summary" } },
+        { "id": "lines", "component": "Column", "children": ["linesTitle", "trowel", "seeds", "rule", "total"] },
+        { "id": "linesTitle", "component": "Heading", "text": "Items", "level": 3 },
+        { "id": "trowel", "component": "Row", "justify": "spaceBetween", "children": ["trowelName", "trowelStatus"] },
+        { "id": "trowelName", "component": "Text", "text": "Hand trowel" },
+        { "id": "trowelStatus", "component": "Status", "text": "Shipped", "intent": "success" },
+        { "id": "seeds", "component": "Row", "justify": "spaceBetween", "children": ["seedsName", "seedsStatus"] },
+        { "id": "seedsName", "component": "Text", "text": "Shade seed mix" },
+        { "id": "seedsStatus", "component": "Status", "text": "Back ordered", "intent": "warning" },
+        { "id": "rule", "component": "Divider" },
+        { "id": "total", "component": "Row", "justify": "spaceBetween", "children": ["totalLabel", "totalValue"] },
+        { "id": "totalLabel", "component": "Text", "text": "Total paid" },
+        { "id": "totalValue", "component": "Text", "text": { "@call": "formatCurrency", "args": { "value": { "@path": "/order/total" }, "currency": "GBP" } } },
+        { "id": "actions", "component": "Row", "children": ["track", "help"] },
+        { "id": "track", "component": "Button", "variant": "primary", "child": "trackText", "action": { "event": { "name": "track", "context": { "order": "4417" } } } },
+        { "id": "trackText", "component": "Text", "text": "Track parcel" },
+        { "id": "help", "component": "Button", "child": "helpText", "action": { "event": { "name": "help", "context": { "order": "4417" } } } },
+        { "id": "helpText", "component": "Text", "text": "Get help with this order" }
+      ],
+      "dataModel": { "order": { "total": 23.5 } }
+    }
+  }
+]

@@ -7,7 +7,8 @@
     "build-storybook": "storybook build"
   },
   "dependencies": {
-    "@design-for-humans/components-css": "*"
+    "@design-for-humans/components-css": "*",
+    "@design-for-humans/a2ui": "*"
   },
   "devDependencies": {
     "@storybook/addon-a11y": "^8.0.0",

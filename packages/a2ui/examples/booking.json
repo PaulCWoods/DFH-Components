@@ -1,0 +1,39 @@
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "booking",
+      "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+      "components": [
+        { "id": "root", "component": "Column", "children": ["intro", "name", "date", "cabin", "insurance", "actions"] },
+        { "id": "intro", "component": "Text", "text": "Check the details below, then book your seat." },
+        {
+          "id": "name", "component": "TextField", "label": "Full name, as on your passport",
+          "value": { "@path": "/booking/name" },
+          "@checks": [{ "condition": { "@call": "required", "args": { "value": { "@path": "/booking/name" } } }, "message": "Enter your full name" }]
+        },
+        { "id": "date", "component": "DateTimeInput", "label": "Departure date", "value": { "@path": "/booking/date" }, "enableDate": true },
+        {
+          "id": "cabin", "component": "ChoicePicker", "label": "Cabin",
+          "options": [
+            { "label": "Economy", "value": "economy" },
+            { "label": "Premium economy", "value": "premium" },
+            { "label": "Business", "value": "business" }
+          ],
+          "value": { "@path": "/booking/cabin" }
+        },
+        { "id": "insurance", "component": "CheckBox", "label": "Add travel insurance", "value": { "@path": "/booking/insurance" } },
+        { "id": "actions", "component": "Row", "justify": "end", "children": ["cancel", "book"] },
+        { "id": "cancel", "component": "Button", "variant": "borderless", "child": "cancelText", "action": { "event": { "name": "cancel" } } },
+        { "id": "cancelText", "component": "Text", "text": "Cancel" },
+        {
+          "id": "book", "component": "Button", "variant": "primary", "child": "bookText",
+          "action": { "event": { "name": "book", "context": { "name": { "@path": "/booking/name" }, "date": { "@path": "/booking/date" }, "cabin": { "@path": "/booking/cabin" }, "insurance": { "@path": "/booking/insurance" } } } },
+          "@checks": [{ "condition": { "@call": "required", "args": { "value": { "@path": "/booking/name" } } }, "message": "Enter your full name first" }]
+        },
+        { "id": "bookText", "component": "Text", "text": "Book flight" }
+      ],
+      "dataModel": { "booking": { "name": "", "date": "2027-01-14", "cabin": ["economy"], "insurance": false } }
+    }
+  }
+]
