@@ -48,6 +48,15 @@ Opt-in custom elements for the few components the platform can't do alone, publi
 - **Licence:** MIT, like the theme engine.
 - **Open questions:** which candidates are worth an element rather than a suggestion.
 
+### A2UI renderer (L)
+Agent-generated interfaces drawn with the library. [A2UI](https://a2ui.org) is Google's open protocol (Apache 2.0, stable 1.0 since 11 November 2026) in which an agent sends a JSON description of a screen and the host app draws it with its own components. 1.0 leaves all styling to the renderer, so a DFH renderer brings themes, density, high contrast and forced colours to any agent. *Proof of concept on the `v2` branch, 5 December 2026: `packages/a2ui`, Storybook Integrations/A2UI.*
+- **Two catalogs:** A2UI's basic catalog under its own ID, so any basic-catalog agent works unchanged, and a DFH catalog (`https://components.designforhumans.blog/a2ui/v1/catalog.json`) with the library's own components and guidelines for the agent's prompt.
+- **Built on Google's packages:** `@a2ui/web_core` resolves messages, data binding and checks; the elements extend its `A2uiLitElement`, which already renders in the light DOM, so the library's CSS styles them.
+- **Done in the proof of concept:** 13 of the basic catalog's 18 components, plus Heading (the basic catalog has no headings, so agents' screens had no outline), Banner and Status. Errors wait until a field is touched or a blocked action is tried; a blocked Button stays focusable. The layout, targets, focus and print gates and axe pass.
+- **To do:** draw Tabs, Modal (a Dialog), Slider (a Range with its fill), Video and AudioPlayer with DFH, which also removes the unlayered `color-scheme` rule Google's elements add; more DFH components in the catalog (Table, Telemetry, Empty State, Stepper, Progress); write the catalog's instructions from the docs and the `ui-guidance` skill; a docs page; publish the package and the catalog document.
+- **Relation to Web components:** the same light-DOM approach. Share the prefix and the gates, and use the `cmp-` elements (a Combobox, Tabs) inside the renderer once they exist.
+- **Open questions:** how a surface announces what an agent adds (in the library, `role="status"` belongs on a region already in the page); whether Text renders Markdown; whether the renderer and the DFH catalog are free or Pro.
+
 ## Library candidates
 
 Things the library lacks or could do better. Each waits for a second use, or for its component's next pass.
