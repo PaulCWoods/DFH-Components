@@ -40,7 +40,7 @@ Opt-in custom elements for the few components the platform can't do alone, publi
 - **First:** the Combobox. **Candidates after it:** Tabs (roving focus and arrow keys), a sortable Table, the Toast stack, Batch Actions' selection count, a Range's fill.
 - **Light DOM, no shadow DOM,** so the library's CSS and tokens style them: themes, sub-brands, density and forced colours keep working, and the elements have no CSS of their own.
 - **They enhance the library's markup.** An element wraps the markup its docs page already shows, so the page works, more simply, before the script runs. Its API is attributes and events.
-- **Autonomous elements with the `cmp-` prefix** (`<cmp-combobox>`), not customised built-ins: Safari doesn't support `is=`.
+- **Autonomous elements with the `cmp-` prefix** (`<cmp-combobox>`), not customised built-ins: Safari doesn't support `is=`. *Decided 5 December 2026, over `web-`:* custom element names share one registry per page, so a prefix of the library's own (Cmpnts) is unlikely to clash with another library's, where `web-` is the one anyone might pick; and every custom element is a web component, so `web-` says nothing.
 - **The CSS stays script-free.** The elements are optional. Where one ships the keyboard behaviour, its pattern may take the ARIA roles the library avoids today (a toolbar or menu with arrow keys).
 - **Docs: the CSS comes first.** The library is still a CSS library, so a component's page stays about its markup. Straight after its main example, a link leads to its web component's own page (the Combobox page links to `cmp-combobox`), which has the working examples and the element's attributes and events.
 - **Shared tooling:** Storybook stories run the same targets, focus and axe gates, and each pattern gets keyboard tests.
@@ -54,7 +54,7 @@ Agent-generated interfaces drawn with the library. [A2UI](https://a2ui.org) is G
 - **Built on Google's packages:** `@a2ui/web_core` resolves messages, data binding and checks; the elements extend its `A2uiLitElement`, which already renders in the light DOM, so the library's CSS styles them.
 - **Done in the proof of concept:** 13 of the basic catalog's 18 components, plus Heading (the basic catalog has no headings, so agents' screens had no outline), Banner and Status. Errors wait until a field is touched or a blocked action is tried; a blocked Button stays focusable. The layout, targets, focus and print gates and axe pass.
 - **To do:** draw Tabs, Modal (a Dialog), Slider (a Range with its fill), Video and AudioPlayer with DFH, which also removes the unlayered `color-scheme` rule Google's elements add; more DFH components in the catalog (Table, Telemetry, Empty State, Stepper, Progress); write the catalog's instructions from the docs and the `ui-guidance` skill; a docs page; publish the package and the catalog document.
-- **Relation to Web components:** the same light-DOM approach. Share the prefix and the gates, and use the `cmp-` elements (a Combobox, Tabs) inside the renderer once they exist.
+- **Relation to Web components:** the same light-DOM approach and the same `cmp-` prefix (the renderer's elements are `<cmp-a2ui-button>` and so on). Share the gates, and use the `cmp-` elements (a Combobox, Tabs) inside the renderer once they exist.
 - **Open questions:** how a surface announces what an agent adds (in the library, `role="status"` belongs on a region already in the page); whether Text renders Markdown; whether the renderer and the DFH catalog are free or Pro.
 
 ## Library candidates
