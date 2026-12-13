@@ -114,6 +114,7 @@
   padding: var(--_code-block-padding);
   font-family: var(--code-font-family, monospace);
   font-weight: var(--code-font-weight, inherit);
+  tab-size: var(--code-block-tab-size, 2);
   text-align: left;
   white-space: var(--_code-block-white-space);
 

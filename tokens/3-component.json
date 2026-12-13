@@ -1488,6 +1488,11 @@
       "$value": "{surface.translucent}",
       "$type": "color",
       "$description": "The top bar's background"
+    },
+    "tab-size": {
+      "$value": "2",
+      "$type": "number",
+      "$description": "Width of a tab in the code, in spaces"
     }
   },
   "empty-state": {
@@ -2158,6 +2163,11 @@
       "$value": "{foreground.on-dark}",
       "$type": "color",
       "$description": "Text colour of a code block"
+    },
+    "code-block-tab-size": {
+      "$value": "2",
+      "$type": "number",
+      "$description": "Width of a tab in a code block, in spaces"
     },
     "table-column-min": {
       "$value": "10em",

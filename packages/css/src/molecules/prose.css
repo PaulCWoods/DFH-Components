@@ -208,6 +208,7 @@
     direction: ltr;
     overflow-wrap: anywhere;
     padding: var(--_prose-space);
+    tab-size: var(--prose-code-block-tab-size, 2);
     text-align: left;
     white-space: break-spaces;
 

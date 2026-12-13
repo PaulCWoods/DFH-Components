@@ -12,6 +12,11 @@ The version number says how much checking an upgrade needs. What it covers is ev
 
 Planned work is in the [roadmap](https://github.com/PaulCWoods/DFH-Components/blob/main/docs/ROADMAP.md).
 
+## Unreleased
+
+### Added
+- **Tab width in code:** `--code-block-tab-size` sets how many spaces a tab takes in a Code Block, and `--prose-code-block-tab-size` in a `pre` in prose. Both are 2 by default; browsers used 8.
+
 ## 1.4.0 (4 December 2026)
 
 ### Added

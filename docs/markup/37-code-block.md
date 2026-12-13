@@ -68,4 +68,4 @@ A flush [Accordion](04-accordion.md) with a flush block keeps code out of the wa
 | Corners | rounded (default), `--flush` (for a container that draws them) | |
 | Density | default, `--compact` | `--ui-sizing: compact` |
 
-Hooks: `--code-block-bg`, `--code-block-color`, `--code-block-bar-bg`, `--code-block-radius`, `--code-block-padding`.
+Hooks: `--code-block-bg`, `--code-block-color`, `--code-block-bar-bg`, `--code-block-radius`, `--code-block-padding`, `--code-block-tab-size` (2 spaces by default).
