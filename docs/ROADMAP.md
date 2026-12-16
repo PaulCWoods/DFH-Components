@@ -27,6 +27,7 @@ A theme can add colour roles of its own (a second brand colour, a category colou
 - **Figma:** each role becomes variables in the Color collection, in both modes.
 - **`complementary` keeps its name** and stays built in: the existing extra colour role, beside the custom ones. No rename.
 - **Open questions:** how many custom roles a theme may have; whether sub-brands can add them or only change them.
+- **Asked for by Messy Play (16 December 2026):** two-tone category illustrations (a strong and a soft green that both stay distinct in dark mode, which accent alone can't give), and a colour for each category for a more child-friendly look, where only accent and complementary exist today. Figma needs them too: a designer can't make the equivalent from the theme's variables.
 
 ## Version 2.0
 
