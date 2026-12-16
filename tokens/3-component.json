@@ -195,6 +195,25 @@
       "$value": "{foreground.muted}",
       "$type": "color",
       "$description": "A placeholder icon"
+    },
+    "border-width": {
+      "$value": "{border.width.none}",
+      "$type": "dimension",
+      "$description": "None by default; a design turns a border on with a width"
+    },
+    "border-color": {
+      "$value": "{border.color.quiet}",
+      "$type": "color"
+    },
+    "padding": {
+      "$value": "{spacing.8}",
+      "$type": "dimension",
+      "$description": "Around the picture of a --contain Thumbnail"
+    },
+    "contain-bg": {
+      "$value": "{surface}",
+      "$type": "color",
+      "$description": "The tile behind a --contain Thumbnail's logo or cut-out"
     }
   },
   "brand": {

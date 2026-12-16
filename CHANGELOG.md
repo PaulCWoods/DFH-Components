@@ -15,6 +15,8 @@ Planned work is in the [roadmap](https://github.com/PaulCWoods/DFH-Components/bl
 ## Unreleased
 
 ### Added
+- **Thumbnail `--contain`, for logos and cut-outs:** shows the whole picture, never cropped, inside `--thumbnail-padding` (8px) on a plain tile, `--thumbnail-contain-bg` (the surface). For payment methods, accreditations, partners' logos and product shots on a plain background. Add `color-scheme-light` to keep the tile light in dark mode for a logo drawn for a light background; a brand colour sets `--thumbnail-contain-bg` on that tile.
+- **Thumbnail border:** `--thumbnail-border-width` and `--thumbnail-border-color` give any Thumbnail a border, as Avatar has. None by default, so nothing changes until you set a width: `.thumbnail--contain { --thumbnail-border-width: var(--border-width-thin); }` borders every logo tile.
 - **Tab width in code:** `--code-block-tab-size` sets how many spaces a tab takes in a Code Block, and `--prose-code-block-tab-size` in a `pre` in prose. Both are 2 by default; browsers used 8.
 
 ## 1.4.0 (4 December 2026)

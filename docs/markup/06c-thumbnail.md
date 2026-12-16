@@ -27,6 +27,7 @@ Most of the time it repeats what the words beside it already say, so it usually 
 - **Not for a person:** that is an [Avatar](06-avatar.md).
 - **Not for a Card's own image:** that is [`.card__thumb`](10-card.md).
 - **Not for an icon on a tint:** that is an [Icon Box](09-icon-icon-box.md).
+- **For a logo or a cut-out:** a payment method, an accreditation, a partner's logo, a product shot on a plain background. Add `--contain`, so it shows whole.
 
 ## Rules
 - **Never interactive.** A Button or link that opens the thing contains one, and the control carries the name.
@@ -65,6 +66,30 @@ Most of the time it repeats what the words beside it already say, so it usually 
 </ul>
 ```
 
+## Logos and cut-outs
+A photo can lose its edges, but a logo can't. `--contain` shows the whole picture inside a padded tile instead of cropping it to fill: 8px of padding (`--thumbnail-padding`) on the surface colour (`--thumbnail-contain-bg`). Set `--thumbnail-aspect` to the logo's rough shape, so a row of logos shares one height.
+
+Most brand logos are drawn for a light background. Add `color-scheme-light` and the tile stays light in dark mode too. A brand with a colour of its own sets `--thumbnail-contain-bg` on that tile. A logo with a dark version can show it with `dark:hide` and `light:hide` instead.
+
+A logo on its own takes a real `alt`: the name of what it stands for ("Visa", not "Visa logo"). A logo beside the same name in text takes `alt=""`.
+
+```html live cluster
+<ul class="cluster gap-sm" role="list" style="--thumbnail-aspect: 16 / 9">
+  <li><img class="thumbnail thumbnail--contain color-scheme-light" src="/examples/brand-logo.svg" alt="Woodland Plants" /></li>
+  <li><img class="thumbnail thumbnail--contain color-scheme-light" style="--thumbnail-border-width: var(--border-width-thin)" src="/examples/brand-logo.svg" alt="Woodland Plants" /></li>
+  <li><img class="thumbnail thumbnail--contain" style="--thumbnail-contain-bg: var(--surface-accent)" src="/examples/brand-logo.svg" alt="Woodland Plants" /></li>
+</ul>
+```
+
+### A border
+A Thumbnail has no border by default. To give one, set `--thumbnail-border-width`, for example to keep a white tile from melting into a white page. It draws in `--thumbnail-border-color` (the quiet border colour). Set it once for every logo tile in your own CSS:
+
+```css
+.thumbnail--contain {
+  --thumbnail-border-width: var(--border-width-thin);
+}
+```
+
 ## Do and don't
 | Do | Don't |
 | :--- | :--- |
@@ -72,6 +97,8 @@ Most of the time it repeats what the words beside it already say, so it usually 
 | Give a Thumbnail on its own a real `alt`. | Leave a lone picture unnamed. |
 | Put a Link or Button around one that opens the thing. | Make the Thumbnail itself clickable. |
 | Set `--thumbnail-aspect` for a wide preview. | Stretch the image with a width of its own. |
+| Use `--contain` for a logo, so it shows whole. | Crop a logo, or squash it to fit a square. |
+| Name a lone logo for what it stands for ("Visa"). | Write "logo" in its `alt`. |
 
 ## Reference
 A small picture of a thing: album art, a product shot, a file preview. An atom. People take an [Avatar](06-avatar.md); an icon on a tint takes an [Icon Box](09-icon-icon-box.md); a Card's own image takes [`.card__thumb`](10-card.md).
@@ -79,13 +106,15 @@ A small picture of a thing: album art, a product shot, a file preview. An atom. 
 ## Options
 | Block | Options | Container flags |
 | :--- | :--- | :--- |
-| `.thumbnail` | `--sm`, `--lg`, `--round`, `--stretch` | `--thumbnail-size-step: sm \| lg`, `--thumbnail-corners: round` |
+| `.thumbnail` | `--sm`, `--lg`, `--round`, `--stretch`, `--contain` | `--thumbnail-size-step: sm \| lg`, `--thumbnail-corners: round` |
 
 ### Further rules
 - **Size is the block size,** so a row of mixed shapes lines up; the width follows the aspect.
 - **Density:** a compact container steps each size down one, whether the size comes from a modifier or the `--thumbnail-size-step` flag.
 - **Sizes:** default 48px, `--sm` 32px, `--lg` 64px (the Avatar's steps). Artwork is often bigger: a one-off size sets `--thumbnail-size` (6rem, 8rem).
-- **Aspect:** square by default. `--thumbnail-aspect: 4 / 3` or `16 / 9` for previews. Pictures are cropped to fill (`object-fit: cover`).
+- **Aspect:** square by default. `--thumbnail-aspect: 4 / 3` or `16 / 9` for previews. Pictures are cropped to fill (`object-fit: cover`), except with `--contain`.
+- **Contain:** `--contain` shows the whole picture inside `--thumbnail-padding` (8px) on `--thumbnail-contain-bg` (the surface). It works on an `<img class="thumbnail">` and on an `img`, `picture` or `svg` inside one.
+- **Border:** none by default. `--thumbnail-border-width` turns it on, in `--thumbnail-border-color` (the quiet border colour). The border sits inside the size.
 - **Stretch:** `--stretch` fills the inline size of its container and keeps the aspect, so the block size follows the width: a picture in a Card's canvas or a carousel slide.
 - **Corners:** rounded (`--radius`) by default; `--round` for a circle (a record, a single).
 - **No picture:** an icon on the muted tint, which also shows while an image loads.

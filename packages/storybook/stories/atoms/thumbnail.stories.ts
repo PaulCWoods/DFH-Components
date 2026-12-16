@@ -28,6 +28,8 @@ A small picture of a thing: album art, a product shot, a file preview. People ta
 
 - **Size:** the block size (height): default 48px, \`--sm\` 32px, \`--lg\` 64px (flag \`--thumbnail-size-step\`). A compact container steps each down one. A one-off size sets \`--thumbnail-size\`.
 - **Aspect:** square by default; \`--thumbnail-aspect: 4 / 3\` or \`16 / 9\` for previews. The width follows, so a row of mixed shapes lines up. Pictures are cropped to fill (\`object-fit: cover\`).
+- **Contain:** \`--contain\` shows a logo or cut-out whole, never cropped, inside \`--thumbnail-padding\` (8px) on \`--thumbnail-contain-bg\` (the surface). Add \`color-scheme-light\` for a logo drawn for a light background.
+- **Border:** none by default; \`--thumbnail-border-width\` turns it on, in \`--thumbnail-border-color\`.
 - **Stretch:** \`--stretch\` fills its container's inline size and keeps the aspect, for a picture in a card canvas or a carousel slide.
 - **Corners:** rounded by default, \`--round\` for a circle (flag \`--thumbnail-corners: round\`).
 - **Badges:** a count or dot on a corner, hidden from screen readers, with what it means in the name.
@@ -53,6 +55,12 @@ const art = (a: string, b: string, shape = 'circle') => {
 const dusk = art('#4338ca', '#db2777');
 const fern = art('#065f46', '#84cc16', 'rect');
 const ember = art('#9a3412', '#facc15');
+
+/* Stand-in logo: a wide wordmark that must show whole */
+const logo = (() => {
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60'><circle cx='30' cy='30' r='22' fill='#15803d'/><text x='62' y='40' font-family='sans-serif' font-size='28' font-weight='700' fill='#14532d'>Fernway</text></svg>`;
+  return `data:image/svg+xml,${svg.replace(/#/g, '%23').replace(/</g, '%3C').replace(/>/g, '%3E')}`;
+})();
 
 const icon = (name: string) => `<svg class="icon" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#${name}"/></svg>`;
 const dot = (intent: string) => `<span class="badge badge--dot badge--${intent} badge--top-end" aria-hidden="true"></span>`;
@@ -114,6 +122,17 @@ export const Stretch: Story = {
     <div class="stack max-inline-size-xs">
       <img class="thumbnail thumbnail--stretch" style="--thumbnail-aspect: 16 / 9;" src="${fern}" alt="Sixteen by nine, as wide as its container" />
     </div>`,
+};
+
+export const Contain: Story = {
+  parameters: { docs: { description: { story: '`--contain` for logos and cut-outs: the whole picture inside the padding, on a plain tile. `color-scheme-light` keeps the tile light in dark mode; a brand colour sets `--thumbnail-contain-bg`; a border sets `--thumbnail-border-width`.' } } },
+  render: () => `
+    <ul class="cluster gap-sm" role="list" style="--thumbnail-aspect: 16 / 9;">
+      <li><img class="thumbnail thumbnail--contain color-scheme-light" src="${logo}" alt="Fernway" /></li>
+      <li><img class="thumbnail thumbnail--contain color-scheme-light" style="--thumbnail-border-width: var(--border-width-thin);" src="${logo}" alt="Fernway, with a border" /></li>
+      <li><span class="thumbnail thumbnail--contain" style="--thumbnail-contain-bg: #ffd6e5;" role="img" aria-label="Fernway, on its brand colour"><img src="${logo}" alt="" /></span></li>
+      <li><img class="thumbnail thumbnail--lg" style="--thumbnail-aspect: 1;" src="${logo}" alt="Without contain: cropped" /></li>
+    </ul>`,
 };
 
 export const Round: Story = {

@@ -10,6 +10,7 @@
    | ------- | --------------------------------- | ------------------------------ |
    | Size    | (48px) --sm (32px) --lg (64px)    | --thumbnail-size-step: sm, lg  |
    | Corners | (rounded) --round                 | --thumbnail-corners: round     |
+   | Fit     | (cover) --contain                 | none                           |
 
    The size is the block size (height), so thumbnails line up in a row
    whatever their shape; the inline size follows --thumbnail-aspect (1 by
@@ -26,6 +27,15 @@
      icon thumbnail).
    - On its own, or carrying what the text doesn't: a real alt.
 
+   Contain: a logo or a cut-out is shown whole, never cropped, inside
+   --thumbnail-padding on a plain tile (--thumbnail-contain-bg, the surface
+   by default). A logo drawn for a light background goes on a light tile in
+   either scheme with color-scheme-light; a one-off tile colour (a brand's
+   own) sets --thumbnail-contain-bg on the element.
+
+   Border: none by default. --thumbnail-border-width turns it on, in
+   --thumbnail-border-color.
+
    Badges: the corner badge classes (.badge--top-end …) sit on its corners.
 
    <img class="thumbnail" src="album.jpg" alt="" />
@@ -33,6 +43,8 @@
    <span class="thumbnail" aria-hidden="true">
      <svg class="icon" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#eighth-notes"/></svg>
    </span>
+
+   <img class="thumbnail thumbnail--contain color-scheme-light" src="visa.svg" alt="Visa" />
    ========================================================================== */
 
 /* ==========================================================================
@@ -45,6 +57,8 @@
   --_thumbnail-radius: var(--thumbnail-radius, var(--radius));
   --_thumbnail-bg: var(--thumbnail-bg, var(--surface-muted, Canvas));
   --_thumbnail-text: var(--thumbnail-text, var(--foreground-muted, currentColor));
+  --_thumbnail-border-width: var(--thumbnail-border-width, var(--border-width-none, 0px));
+  --_thumbnail-border-color: var(--thumbnail-border-color, var(--border-color-quiet, currentColor));
 
   /* ------------------------------------------------------------------------
      Container flags, declared before the modifier classes
@@ -69,6 +83,7 @@
   aspect-ratio: var(--_thumbnail-aspect);
   background-color: var(--_thumbnail-bg);
   block-size: var(--_thumbnail-size);
+  border: var(--_thumbnail-border-width) solid var(--_thumbnail-border-color);
   border-radius: var(--_thumbnail-radius);
   box-sizing: border-box;
   color: var(--_thumbnail-text);
@@ -107,7 +122,7 @@
 }
 
 /* ==========================================================================
-   2. Size and corners
+   2. Size, corners and fit
    ========================================================================== */
 :where(.thumbnail--sm) {
   --_thumbnail-size: var(--thumbnail-sm-size, var(--spacing-lg));
@@ -123,6 +138,31 @@
 
 :where(.thumbnail--round) {
   --_thumbnail-radius: var(--thumbnail-round-radius, var(--radius-full));
+}
+
+:where(.thumbnail--contain) {
+  --_thumbnail-bg: var(--thumbnail-contain-bg, var(--surface, Canvas));
+
+  padding: var(--thumbnail-padding, var(--spacing-sm, 0.5rem));
+
+  /* The whole picture, inside the padding: an <img class="thumbnail">
+     letterboxes on the tile, and a picture inside keeps its proportions */
+  &:where(img) {
+    object-fit: contain;
+  }
+
+  > :where(img, picture, svg:not(.icon)) {
+    block-size: 100%;
+    inline-size: 100%;
+    object-fit: contain;
+  }
+
+  > :where(picture) > :where(img) {
+    block-size: 100%;
+    display: block;
+    inline-size: 100%;
+    object-fit: contain;
+  }
 }
 
 :where(.thumbnail--stretch) {
