@@ -82,21 +82,21 @@ Group the links under headings in a bar of their own, and put the legal text in 
     <div class="grid grid--3-col grid--2xs">
       <nav aria-labelledby="footer-shop" class="stack">
         <h3 id="footer-shop" class="micro-heading">Shop</h3>
-        <ul class="stack gap-xs small-text" role="list">
+        <ul class="stack gap-sm small-text" role="list">
           <li><a href="/plants" class="link link--plain">Plants</a></li>
           <li><a href="/borders" class="link link--plain">Borders</a></li>
         </ul>
       </nav>
       <nav aria-labelledby="footer-help" class="stack">
         <h3 id="footer-help" class="micro-heading">Help</h3>
-        <ul class="stack gap-xs small-text" role="list">
+        <ul class="stack gap-sm small-text" role="list">
           <li><a href="/delivery" class="link link--plain">Delivery</a></li>
           <li><a href="/returns" class="link link--plain">Returns</a></li>
         </ul>
       </nav>
       <nav aria-labelledby="footer-about" class="stack">
         <h3 id="footer-about" class="micro-heading">About</h3>
-        <ul class="stack gap-xs small-text" role="list">
+        <ul class="stack gap-sm small-text" role="list">
           <li><a href="/nursery" class="link link--plain">Nursery</a></li>
           <li><a href="/contact" class="link link--plain">Contact</a></li>
         </ul>
@@ -132,5 +132,6 @@ The band at the bottom of a page or app: site links, legal text, contact details
 - **`.footer__bar`** is a row, capped at `--footer-max-width` (the site width) and centred, so its content lines up with a `.wrapper`'s and the Header's. The last part sits at the end; a single part fills the row. Two rows are two bars, with a rule between them.
 - **`--stacked`** sets each bar's parts in a column, in source order, at the start: the site links above the legal line. One line suits a short footer on a docs or app page; stacked suits a site whose links come first.
 - **`--stretch`** drops the width cap.
+- **Link lists one above another** take `gap-sm`, not `gap-xs`. A small-text link is about 16px tall, so with a 4px gap the links' centres sit under 24px apart and fail WCAG 2.5.8 Target Size (Minimum); 8px clears it.
 - **`--compact`** sets `--ui-sizing: compact`: each bar's padding and gap tighten, and the Buttons and text in it step down (an app's action bar). A compact bar's padding still keeps its Buttons' hit areas inside the band on a touch screen. `max-md:footer--compact` does it below 48rem only, for a Footer that tightens on a phone, and `fine:footer--compact` only where the primary pointer is fine, as the [Header](33-header.md)'s do.
 - **Tokens:** `footer.bg`, `border-width`, `border-color`, `border-style`, `padding-block`, `padding-inline`, `gap`, `max-width`, `compact-padding-block`, `compact-gap`.
