@@ -39,7 +39,7 @@ Like the Grid, it has no breakpoints. Each column has a minimum width, and the b
 - **Choose the minimum width for the content:** `--2xs` for tags or single words, the default for short entries, `--sm` or `--md` for entries a line or two long.
 - **Items stay whole:** each direct child stays in one column. Add `--flow` to let items run on into the next column, as text does.
 - **Lists:** a list loses its markers, so give it `role="list"`.
-- **Links one above another** need 24px between them (WCAG 2.5.8 Target Size (Minimum)): give each item `py-xs`, as a Stack of links takes `gap-xs`.
+- **Links one above another** need 24px between them (WCAG 2.5.8 Target Size (Minimum)): give each item `py-xs`, as a Stack of links takes `gap-sm` (with `gap-xs`, small-text links sit under 24px apart).
 - **Container variants** need a container ancestor (`.container-inline`, a Card, the Header, a Split); without one they never apply.
 
 ## A glossary under letters
