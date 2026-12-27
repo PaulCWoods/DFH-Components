@@ -12,7 +12,7 @@ The version number says how much checking an upgrade needs. What it covers is ev
 
 Planned work is in the [roadmap](https://github.com/PaulCWoods/DFH-Components/blob/main/docs/ROADMAP.md).
 
-## Unreleased
+## 1.5.0 (27 December 2026)
 
 ### Added
 - **Thumbnail `--contain`, for logos and cut-outs:** shows the whole picture, never cropped, inside `--thumbnail-padding` (8px) on a plain tile, `--thumbnail-contain-bg` (the surface). For payment methods, accreditations, partners' logos and product shots on a plain background. Add `color-scheme-light` to keep the tile light in dark mode for a logo drawn for a light background; a brand colour sets `--thumbnail-contain-bg` on that tile.
