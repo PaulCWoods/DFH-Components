@@ -405,19 +405,45 @@ const sameValue = (a, b) => {
   return Number.isFinite(x) && Number.isFinite(y) && Math.abs(x - y) < 0.0005;
 };
 
+/* The family a token names (sans, display…), following its links. Families
+   are compared by name, not value: in Tier 1 they can all be the same
+   system stack, as a theme's fonts arrive in fonts.css, so by value a Title
+   set in display looked the same as one set in sans */
+const FAMILY = 'typography.font-family.';
+const familyOf = (path, files) => {
+  for (let i = 0, p = path; i < 20; i++) {
+    if (p.startsWith(FAMILY)) return p.slice(FAMILY.length);
+    const node = files.map((f) => get(f, p)).find((n) => n !== undefined);
+    const ref = refOf(node?.$value ?? node);
+    if (!ref) return undefined;
+    p = ref;
+  }
+  return undefined;
+};
+
 export const applyTypeStyles = (semantic, type, { global = {} } = {}) => {
   const out = structuredClone(semantic);
-  for (const [name, style] of Object.entries(type.styles ?? {})) {
-    for (const [group, key, value, tokenType] of styleTokens(name, style)) {
-      const current = out[group]?.[key];
-      if (current !== undefined) {
-        const files = [out, global];
-        const want = refOf(value) ? resolveToken(refOf(value), files) : value;
-        const have = resolveToken(`${group}.${key}`, files);
-        /* cq steps exist only in the compiled CSS: compare those as written */
-        if (want === undefined || have === undefined ? current.$value === value : sameValue(have, want)) continue;
+  /* Again until nothing changes: a style that takes another's family
+     (display-title takes title's) may come before the style it follows */
+  for (let pass = 0, changed = true; changed && pass < 5; pass++) {
+    changed = false;
+    for (const [name, style] of Object.entries(type.styles ?? {})) {
+      for (const [group, key, value, tokenType] of styleTokens(name, style)) {
+        const current = out[group]?.[key];
+        if (current !== undefined) {
+          const files = [out, global];
+          if (key === 'font-family') {
+            if (familyOf(`${group}.${key}`, files) === style.family) continue;
+          } else {
+            const want = refOf(value) ? resolveToken(refOf(value), files) : value;
+            const have = resolveToken(`${group}.${key}`, files);
+            /* cq steps exist only in the compiled CSS: compare those as written */
+            if (want === undefined || have === undefined ? current.$value === value : sameValue(have, want)) continue;
+          }
+        }
+        put(out, group, key, value, tokenType);
+        changed = true;
       }
-      put(out, group, key, value, tokenType);
     }
   }
   /* The type inside buttons and fields: a step and a line height for each size */

@@ -98,11 +98,13 @@
     --border-color-accent: var(--color-ocre-500);
     --border-color-complementary: light-dark(var(--color-olive-600), var(--color-olive-500));
     --border-width: var(--border-width-thin);
+    --title-font-family: var(--typography-font-family-serif);
     --title-line-height: var(--typography-line-height--3);
     --title-fixed-font-size: var(--typography-font-size-4);
     --title-compact-font-size: var(--typography-font-size-3);
     --title-fluid-font-size: var(--typography-font-size-fluid-4);
     --title-cq-font-size: var(--typography-font-size-cq-4);
+    --display-title-font-family: var(--typography-font-family-display);
     --display-title-font-weight: var(--font-weight-regular);
     --display-title-letter-spacing: var(--typography-spacing-normal);
     --display-title-fixed-font-size: var(--typography-font-size-6);
