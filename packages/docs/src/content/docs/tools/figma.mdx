@@ -48,7 +48,7 @@ These rules hold for designers and for agents editing the file through Figma's A
 | A logo, payment method or accreditation | Thumbnail, with Type set to Logo |
 | A small picture beside text | Thumbnail, or Avatar for a person |
 | A name with a detail under it | Lockup |
-| A panel of related content | Card |
+| A panel of related content | Card, or card-simple for listings, products and posts |
 | Text over a picture | Poster |
 | A message about the page | Banner; a passing confirmation is a Toast |
 | Rows of data to compare | Table |
@@ -61,7 +61,7 @@ Components that hold content, like Card, take it in slots, so a Card's title can
 
 - Change text through a component's properties when it has them.
 - Put content in a slot only on an instance placed straight on the page, or inside a main component.
-- Never edit slot content inside a nested instance. For a card you repeat, make a component of your own with text properties for its title and details, using the Card's variables, and fill its instances through those properties.
+- Never edit slot content inside a nested instance. For a card you repeat (a listing, a product, a post), use card-simple: its Title, Subtitle, Body and Meta are text properties, and Show toggles turn the thumbnail, each part, the Status and the Button on and off. Use the slot Card only when the body holds other components, such as a table or a form.
 - An agent's API screenshot isn't proof that a slot change stuck. Have someone check it in the Figma app.
 
 ### Hug and fill
