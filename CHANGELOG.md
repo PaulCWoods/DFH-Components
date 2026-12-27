@@ -19,6 +19,9 @@ Planned work is in the [roadmap](https://github.com/PaulCWoods/DFH-Components/bl
 - **Thumbnail border:** `--thumbnail-border-width` and `--thumbnail-border-color` give any Thumbnail a border, as Avatar has. None by default, so nothing changes until you set a width: `.thumbnail--contain { --thumbnail-border-width: var(--border-width-thin); }` borders every logo tile.
 - **Tab width in code:** `--code-block-tab-size` sets how many spaces a tab takes in a Code Block, and `--prose-code-block-tab-size` in a `pre` in prose. Both are 2 by default; browsers used 8.
 
+### Fixed
+- **A theme's Title takes the family it names:** a theme that set its Title in a family other than display kept the display family wherever the two shared a fallback stack, and a style linked to another (Display Title takes Title's family, Title takes Heading's letter spacing) could take the other's old value. Mono's Titles are now in Noto Sans, not Noto Sans Display, and twenty-six's have normal letter spacing, as both themes say. Rebuild your own themes with `build:themes` (or export them again from the Token Designer) to pick this up.
+
 ## 1.4.0 (4 December 2026)
 
 ### Added
