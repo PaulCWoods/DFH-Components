@@ -113,6 +113,7 @@
     --micro-heading-letter-spacing: var(--typography-spacing-loose);
     --title-font-weight: var(--font-weight-bold);
     --title-line-height: var(--typography-line-height--3);
+    --title-letter-spacing: var(--typography-spacing-normal);
     --display-title-font-weight: var(--font-weight-regular);
     --display-title-letter-spacing: var(--typography-spacing-normal);
     --display-title-fixed-font-size: var(--typography-font-size-6);

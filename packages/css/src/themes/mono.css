@@ -72,7 +72,9 @@
     --border-color-complementary: var(--color-neutral-500);
     --border-color-info: light-dark(var(--color-neutral-400), var(--color-neutral-600));
     --border-width: var(--border-width-thin);
+    --title-font-family: var(--typography-font-family-sans);
     --title-font-weight: var(--font-weight-regular);
+    --display-title-font-family: var(--typography-font-family-display);
     --display-title-font-weight: var(--font-weight-light);
     --display-title-letter-spacing: var(--typography-spacing-normal);
     --app-border-width: var(--border-width-thin);

@@ -79,6 +79,20 @@ test('a style\'s line height is a step on the line-height scale; an equal one ke
   assert.deepEqual(leadingSteps(type), { '-5': 0.888, '-4': 0.999, '-3': 1.124, '-2': 1.264, '-1': 1.422, 0: 1.6, 1: 1.8 });
 });
 
+test('a style\'s family is matched by name, even where families share a stack', () => {
+  /* In Tier 1, sans and display are often the same system stack (a theme's
+     fonts arrive in fonts.css): a Title moved to sans must still move, and
+     a Display Title that took Title's family must keep display */
+  const type = structuredClone(theme.type);
+  type.styles['display-title'] = { ...type.styles['display-title'], family: 'display' };
+  type.styles.title = { ...type.styles.title, family: 'sans' };
+  const flat = structuredClone(global);
+  for (const role of ['sans', 'display']) flat.typography['font-family'][role].$value = 'system-ui, sans-serif';
+  const out = applyTypeStyles(semantic, type, { global: flat });
+  assert.equal(out.title['font-family'].$value, '{typography.font-family.sans}');
+  assert.equal(out['display-title']['font-family'].$value, '{typography.font-family.display}');
+});
+
 test('changing the line-height scale rewrites its steps', () => {
   const type = structuredClone(theme.type);
   type.leading.base = 1.5;
