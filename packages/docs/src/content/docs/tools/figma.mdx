@@ -32,6 +32,42 @@ Publish the file as a team library to use the components in your other files. Ea
 
 To give the kit your own theme, import your theme's variables into it, as below. Variables with the same names are updated in place, so every component follows, and so do the kit's text styles and shadow effects, which are bound to the same variables.
 
+## Working in the kit
+
+These rules hold for designers and for agents editing the file through Figma's API.
+
+### Which component for which need
+
+| You need | Use |
+| :--- | :--- |
+| A price, total or figure with a label | Telemetry: a label, a value and a unit |
+| An item's state (in stock, overdue) | Status, with an intent and its text |
+| A count on an icon, like a basket | Badge, in a corner |
+| A filter or tag someone can remove | Chip |
+| One choice from a few (a size, an age) | A joined Button Group of toggle Buttons |
+| A logo, payment method or accreditation | Thumbnail, with Type set to Logo |
+| A small picture beside text | Thumbnail, or Avatar for a person |
+| A name with a detail under it | Lockup |
+| A panel of related content | Card |
+| Text over a picture | Poster |
+| A message about the page | Banner; a passing confirmation is a Toast |
+| Rows of data to compare | Table |
+| Nothing to show yet | Empty State |
+| Codes, SKUs and order numbers | The `text/code` text styles (`small-text/code` at the small step) |
+
+### Properties before slots
+
+Components that hold content, like Card, take it in slots, so a Card's title can sit several layers deep. Figma rebuilds a slot whenever its content changes on an instance, and a change made inside an instance that is itself inside another instance can be lost: it may show in Figma's API screenshot and be blank in the app.
+
+- Change text through a component's properties when it has them.
+- Put content in a slot only on an instance placed straight on the page, or inside a main component.
+- Never edit slot content inside a nested instance. For a card you repeat, make a component of your own with text properties for its title and details, using the Card's variables, and fill its instances through those properties.
+- An agent's API screenshot isn't proof that a slot change stuck. Have someone check it in the Figma app.
+
+### Hug and fill
+
+A frame set to Hug that holds only children set to Fill on the same axis has no size to start from. Figma's API screenshot draws it, but the app and any copy collapse it. For a row of equal-height Cards, set the tallest Card to Hug and the others to Fill: the row takes the tallest one's height and the rest stretch to it. A fixed height works too, where the content won't grow.
+
 ## The Figma export
 
 There are two ways in. Pick one per file:
@@ -147,4 +183,6 @@ Re-import after a change, with the same plugin and the same files. Variables wit
 - **Text styles show the wrong font.** Figma doesn't know the font by that name, or it isn't installed. Set its **Name in Figma** in the Token Designer, and install it.
 - **An import stops on an unloaded font.** The importer changes a font family without loading the new font, which Figma needs before it can redraw the text that uses it, so it stops there and the rest of the collection isn't imported. In the Variables panel, under Structure, type the new name into each `font-family` variable that still shows the old one: Figma loads the font itself. Then import the collection again. The Token Designer's Figma tab lists the names. It only happens the first time a font reaches a file, and setting the fonts before importing avoids it.
 - **An imported value changes nothing, and two variables share a name.** The token moved to another collection, and the components are still bound to the old variable. Rebind them to the new one and delete the old one (step 5 of importing). The Token Designer's Figma tab lists the variables that move.
+- **A row looks right in a screenshot and collapses in Figma.** It hugs children that all fill it. Set one child to Hug, as in [Hug and fill](#hug-and-fill).
+- **Content put in a Card shows blank.** It was put in a slot inside a nested instance. See [Properties before slots](#properties-before-slots).
 - **A weight looks wrong.** Weights export as numbers (400, 700) bound to font weight, so Figma picks each font's own style for them, whatever the font calls it. A weight the font doesn't have shows the nearest it does, as a browser would.
